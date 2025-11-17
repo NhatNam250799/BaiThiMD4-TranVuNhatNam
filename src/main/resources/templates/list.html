@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Danh Sách Khuyến Mãi</title>
+</head>
+<body>
+<div class="container mt-4">
+  <h2>Danh sách khuyến mãi</h2>
+  <a class="btn btn-primary mb-2" th:href="@{/promotions/create}">Thêm khuyến mãi</a>
+  <form class="mb-3" th:action="@{/promotions}" method="get">
+    <input type="number" name="q" placeholder="Tìm theo mức giảm" th:value="${searchValue}" />
+    <button class="btn btn-secondary" type="submit">Tìm</button>
+  </form>
+
+  <div th:if="${successMessage}" class="alert alert-success" th:text="${successMessage}"></div>
+  <div th:if="${errorMessage}" class="alert alert-danger" th:text="${errorMessage}"></div>
+
+  <table class="table table-bordered">
+    <thead>
+    <tr>
+      <th>Tiêu đề</th><th>Bắt đầu</th><th>Kết thúc</th><th>Mức giảm</th><th>Chi tiết</th><th>Chức năng</th>
+    </tr>
+    </thead>
+    <tbody>
+    <tr th:each="p : ${promotions}">
+      <td th:text="${p.title}"></td>
+      <td th:text="${p.startDate}"></td>
+      <td th:text="${p.endDate}"></td>
+      <td th:text="${p.discountAmount}"></td>
+      <td th:text="${p.details}"></td>
+      <td>
+        <a th:href="@{|/promotions/edit/${p.id}|}" class="btn btn-warning btn-sm">Sửa</a>
+        <a href="#" th:attr="data-id=${p.id},data-title=${p.title}" onclick="confirmDelete(this)" class="btn btn-danger btn-sm">Xóa</a>
+      </td>
+    </tr>
+    <tr th:if="${#lists.isEmpty(promotions)}"><td colspan="6">Không có khuyến mãi</td></tr>
+    </tbody>
+  </table>
+</div>
+</body>
+</html>

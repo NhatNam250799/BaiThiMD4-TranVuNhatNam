@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <title>From Khuyến Mãi</title>
+</head>
+<body>
+<div class="container mt-4">
+    <h2 th:text="${promotion.id} != null ? 'Sửa khuyến mãi' : 'Thêm khuyến mãi'">Thêm/Sửa</h2>
+
+    <form th:action="@{/promotions/save}" th:object="${promotion}" method="post" novalidate>
+        <input type="hidden" th:field="*{id}"/>
+        <div>
+            <label>Tiêu đề</label>
+            <input type="text" th:field="*{title}"/>
+            <div th:errors="*{title}"></div>
+        </div>
+        <div>
+            <label>Bắt đầu</label>
+            <input type="date" th:field="*{startDate}"/>
+            <div th:errors="*{startDate}"></div>
+        </div>
+        <div>
+            <label>Kết thúc</label>
+            <input type="date" th:field="*{endDate}"/>
+            <div th:errors="*{endDate}"></div>
+        </div>
+        <div>
+            <label>Mức giảm</label>
+            <input type="number" th:field="*{discountAmount}" min="10001"/>
+            <div th:errors="*{discountAmount}"></div>
+        </div>
+        <div>
+            <label>Chi tiết</label>
+            <textarea th:field="*{details}"></textarea>
+            <div th:errors="*{details}"></div>
+        </div>
+        <button type="submit" class="btn btn-primary">Lưu</button>
+        <a class="btn btn-secondary" th:href="@{/promotions}">Hủy</a>
+    </form>
+</div>
+</body>
+</html>
