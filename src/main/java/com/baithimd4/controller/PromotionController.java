@@ -2,6 +2,7 @@ package com.baithimd4.controller;
 
 import com.baithimd4.model.Promotion;
 import com.baithimd4.sevice.PromotionService;
+import jakarta.validation.Valid;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.validation.BindingResult;
@@ -19,7 +20,10 @@ public class PromotionController {
     public PromotionController(PromotionService service) {
         this.service = service;
     }
-
+    @GetMapping("/form")
+    public String showGreeting(){
+        return "/form";
+    }
     @GetMapping
     public String list(@RequestParam(value = "q", required = false) Long q, Model model) {
         List<Promotion> promos = (q != null) ? service.searchByDiscount(q) : service.getAll();
@@ -35,7 +39,7 @@ public class PromotionController {
         return "promotions/form";
     }
     @PostMapping("/save")
-    public String save(@Validated @ModelAttribute("promotion") Promotion promotion,
+    public String save(@Valid @ModelAttribute("promotion") Promotion promotion,
                        BindingResult br,
                        RedirectAttributes ra) {
         if(br.hasErrors()) {
